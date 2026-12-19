@@ -44,7 +44,9 @@ document.getElementById('cl').onclick=()=>M.classList.remove('o');
 function msg(){const sh=document.getElementById('shop').value.trim(),ph=document.getElementById('ph').value.replace(/[^\d+]/g,''),er=document.getElementById('er');
 if(!sh){er.textContent='اكتب اسم المحل';return null}if(!/^(\+?966|0)?5\d{8}$/.test(ph)){er.textContent='رقم الجوال غير صحيح (مثال: 0501234567)';return null}er.textContent='';
 const l=lines(),sub=l.reduce((a,x)=>a+x.t,0),nt=document.getElementById('nt').value.trim();
-return ['طلبية جديدة - سكون','المحل: '+sh,'الجوال: '+ph,'',...l.map(x=>x.n+': '+x.c+' كورجة ('+x.q+' قطعة) × '+x.pr+' = '+f(x.t)),'','الإجمالي قبل الضريبة: '+f(sub)+' ر.س',nt?'ملاحظات: '+nt:'','','[ORDER] '+l.map(x=>x.s+' x'+x.c).join(' ; ')].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n')}
+const dt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Riyadh',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).reduce((a,p)=>(a[p.type]=p.value,a),{});
+const when=dt.year+'-'+dt.month+'-'+dt.day+' '+dt.hour+':'+dt.minute;
+return ['طلبية جديدة - سكون','المحل: '+sh,'الجوال: '+ph,'التاريخ والوقت: '+when+' (توقيت الرياض)','',...l.map(x=>x.n+': '+x.c+' كورجة ('+x.q+' قطعة) × '+x.pr+' = '+f(x.t)),'','الإجمالي قبل الضريبة: '+f(sub)+' ر.س',nt?'ملاحظات: '+nt:'','','[ORDER] '+l.map(x=>x.s+' x'+x.c).join(' ; ')].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n')}
 document.getElementById('send').onclick=()=>{const m=msg();if(m)location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(m)};
 document.getElementById('cp').onclick=async()=>{const m=msg();if(!m)return;try{await navigator.clipboard.writeText(m);document.getElementById('er').textContent='تم النسخ. الصقه في واتساب وأرسله لنا.'}catch(e){document.getElementById('er').textContent='تعذر النسخ، استخدم زر واتساب'}};
 
